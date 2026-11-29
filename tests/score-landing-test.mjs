@@ -254,7 +254,7 @@ test('TENNILO homepage clearly links to BASIC/PLUS and the genuine original Club
   assert.match(card,/class="tn-club-tiers"/);
   assert.match(card,/clubdisplay\/#pakete/);
   assert.ok(card.includes('tennilo-clubdisplay-produktdatenblatt-basic-plus.pdf'));
-  assert.ok(html.includes('home-overview.css?v=5'));
+  assert.ok(html.includes('home-overview.css?v=6'));
  }
 });
 

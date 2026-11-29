@@ -110,3 +110,13 @@ html[data-theme="dark"] .tn-home .newsletter-form{background:var(--tn-surface);b
 .tn-home .tn-product-clubdisplay .tn-club-tiers-links{display:flex;flex-wrap:wrap;gap:5px 13px;margin-top:12px}
 .tn-home .tn-product-clubdisplay .tn-club-tiers-links a{font-size:11px;font-weight:730;text-decoration:none;color:var(--tn-accent)}
 .tn-home .tn-product-clubdisplay .tn-club-tiers-links a:hover{text-decoration:underline}
+
+/* Contain the campaign video's intrinsic 1280px width on mobile and desktop. */
+.tn-founders-feature{grid-template-columns:minmax(0,.58fr) minmax(0,1.42fr)}
+.tn-founders-image{min-width:0;flex-direction:column;gap:14px}
+.tn-founders-image .tn-founders-video{width:100%;max-width:100%;min-width:0;margin:0}
+.tn-founders-image .tn-founders-video video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#142d3e}
+.tn-founders-image .tn-founders-video figcaption{font-size:11px;line-height:1.4;margin-top:6px;color:var(--tn-muted)}
+.tn-founders-text,.tn-overview-hero-inner>*,.tn-home-bottom-inner>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:950px){.tn-founders-feature{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}}
+@media(max-width:680px){.tn-founders-feature,.tn-overview-hero-inner,.tn-home-bottom-inner{grid-template-columns:minmax(0,1fr)}.tn-home .tn-actions>*{max-width:100%;white-space:normal}.tn-home .tn-founders-image{gap:10px}}
