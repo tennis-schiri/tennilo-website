@@ -80,3 +80,7 @@ Manuelle Veröffentlichung: https://github.com/tennis-schiri/tennilo-website/act
 
 ### ClubDisplay Preisstruktur · 27.11.2026
 BASIC/PLUS: 19/39 € monatlich, 190/390 € jährlich, Abo-Einrichtung 149/299 €; Kauflizenz 699/1.399 € inklusive Einrichtung und 24 Monate Support/Updates, unbefristete Nutzung des erworbenen Stands. Optionale Verlängerung 12 Monate 99/199 €, 24 Monate 179/359 €. Zusatzdisplay 9 €/Monat, 90 €/Jahr oder 249 € einmalig. Betreutes Hosting, Hardware und Fremdlizenzen separat. Preise unverbindlich bis Pilotabnahme; kein Checkout. PDF-Preisblatt wird bei Veröffentlichung an das bestehende Originaldatenblatt angefügt.
+
+
+### ClubDisplay PLUS – Platzwart (29.11.2026)
+Produktseiten DE/EN, Startseiten und 26-Funktionen-Vergleich um fünf PLUS-exklusive Funktionen ergänzt. Bestehende Original-PDFs werden beim Deployment um eine eigenständige PLUS-Seite ergänzt (Produktdatenblatt 8 Seiten, Funktionsübersicht 4 Seiten). Preise unverändert. NTC-Pilot und öffentliche Demo klar von verwalteten Kundendisplays unterschieden.
