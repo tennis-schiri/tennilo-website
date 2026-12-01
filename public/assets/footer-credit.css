@@ -73,3 +73,14 @@ html[data-theme="dark"] .site-footer .tc-mw-credit-row{
   .tc-mw-credit,.tc-mw-credit-logo img{transition:none}
   .tc-mw-credit:hover .tc-mw-credit-logo img{transform:none}
 }
+
+/* Compact two-row product footer: credit sits beside the existing copyright and links. */
+.tc-footer .tc-footer-bottom{gap:12px 20px;align-items:center;padding:17px 0 20px}
+.tc-footer .tc-footer-bottom nav{gap:10px 15px;justify-content:center}
+.tc-footer .tc-footer-bottom > .tc-mw-credit{flex:0 0 auto;margin-left:auto;gap:8px;font-size:10px;opacity:.85}
+.tc-footer .tc-footer-bottom > .tc-mw-credit .tc-mw-credit-logo{width:60px;height:26px}
+@media (max-width: 760px){
+  .tc-footer .tc-footer-bottom{align-items:flex-start;gap:12px}
+  .tc-footer .tc-footer-bottom nav{justify-content:flex-start}
+  .tc-footer .tc-footer-bottom > .tc-mw-credit{margin-left:0}
+}
