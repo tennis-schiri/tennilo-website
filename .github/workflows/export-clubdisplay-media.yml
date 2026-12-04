@@ -1,0 +1,48 @@
+name: ClubDisplay – Werbevideo und Kurzprofil (kein Live-Upload)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'design-templates/clubdisplay-short-profile.py'
+      - 'design-templates/clubdisplay-spot.py'
+      - '.github/workflows/export-clubdisplay-media.yml'
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core poppler-utils
+          python3 -m pip install playwright pillow numpy reportlab 'qrcode[pil]'
+          python3 -m playwright install --with-deps chromium
+      - name: Echte öffentliche Demo-Aufnahmen erstellen
+        run: python3 scripts/capture_clubdisplay_screenshots.py
+      - name: Eigenständiges A4-Kurzprofil rendern
+        run: |
+          python3 design-templates/clubdisplay-short-profile.py
+          pdfinfo exports/TENNILO-ClubDisplay-Kurzprofil.pdf
+          test "$(pdfinfo exports/TENNILO-ClubDisplay-Kurzprofil.pdf | awk '/^Pages:/ {print $2}')" = 2
+          pdftoppm -r 120 -png exports/TENNILO-ClubDisplay-Kurzprofil.pdf exports/kurzprofil-preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clubdisplay-kurzprofil-a4
+          path: |
+            exports/TENNILO-ClubDisplay-Kurzprofil.pdf
+            exports/kurzprofil-preview-*.png
+          if-no-files-found: error
+      - name: 32 Sekunden Produktspot mit eigenem Instrumentalbett
+        run: python3 design-templates/clubdisplay-spot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clubdisplay-spot-32s
+          path: |
+            exports/TENNILO-ClubDisplay-Spot-32s.mp4
+            exports/spot-preview-*.jpg
+          if-no-files-found: error
