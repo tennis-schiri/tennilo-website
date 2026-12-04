@@ -1,0 +1,27 @@
+name: TENNILO Social – PNG-Export (kein Live-Upload)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'design-templates/social-production.html'
+      - 'design-templates/export-social.py'
+      - '.github/workflows/export-social-design.yml'
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install playwright
+      - run: python3 -m playwright install --with-deps chromium
+      - run: python3 design-templates/export-social.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tennilo-social-production-01
+          path: exports/
+          if-no-files-found: error

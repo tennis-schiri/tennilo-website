@@ -1,0 +1,2 @@
+# Social Production 01
+3 exportierbare Motive: ClubDisplay Feed 1080×1350, SCORE Story 1080×1920 (Konzeptstatus), FOUNDERS Feed 1080×1350. Original-Logos und vorhandene Produkt-/Kampagnenbilder. ClubDisplay nutzt die öffentliche TENNILO-Demo, keine NTC-Daten; bei Nichterreichbarkeit gekennzeichneter vorhandener Produktseiten-Screenshot. PNG-Export als Actions-Artefakt, keine Veröffentlichung auf Website oder Social Media.
