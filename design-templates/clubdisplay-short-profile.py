@@ -59,7 +59,7 @@ logo(36,20,245,65)
 txt(36,92,'Dein Verein. Auf einem Display.',23,True,'#ffffff')
 para(36,124,'Digitale Vereinstafel für Clubhaus, Tennishalle und Vereinsanlage.',W-72,10,14,color='#d1e6f0')
 image_fit(ROOT/'public/assets/clubdisplay-demo-start.jpg',36,178,W-72,294)
-txt(36,477,'Öffentliche TENNILO-Demo · fiktive Vereinsdaten',8,False,MUTED)
+txt(36,477,'TENNILO-Demo (lokaler Build) · fiktive Vereinsdaten',8,False,MUTED)
 gap=14;cw=(W-72-gap)/2
 card(36,501,cw,232,'BASIC','Automatische Vereinsinformationen ohne Bedienung am Display.',[
     'Vereinslogo, Farben und automatischer Infomodus',

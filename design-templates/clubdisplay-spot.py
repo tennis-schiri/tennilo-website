@@ -1,4 +1,4 @@
-"""32-second vertical product spot using only the actual public demo screenshots."""
+"""32-second vertical product spot using only the actual demo screenshots rendered from the repository."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
@@ -14,7 +14,7 @@ WHITE=(244,250,253);MUTED=(184,209,221);CYAN=(109,222,230);BG=(9,24,39)
 ASSETS=ROOT/'public/assets'
 logo=Image.open(ROOT/'brand-assets/clubdisplay/TENNILO_ClubDisplay_Hauptlogo_Dark.png').convert('RGBA')
 scenes=[
-(0,6,'start','DIGITALER VEREINSALLTAG',['Dein Club.','Alles im Blick.'],['Eine digitale Vereinstafel.','Für deinen Tennisverein.'],'Öffentliche TENNILO-Demo · Beispieldaten'),
+(0,6,'start','DIGITALER VEREINSALLTAG',['Dein Club.','Alles im Blick.'],['Eine digitale Vereinstafel.','Für deinen Tennisverein.'],'TENNILO-Demo (lokaler Build) · Beispieldaten'),
 (6,13,'courts','PLUS · PLÄTZE',['Wer spielt','wo?'],['Live-Belegung und Buchungen','bei kompatibler Schnittstelle.'],'Platzbuchung · Simulation'),
 (13,19,'teams','SPIELBETRIEB',['Punktspiele.','Auf einen Blick.'],['Kommende Begegnungen,','Mannschaften und Ergebnisse.'],'Punktspiele · Beispieldaten'),
 (19,25,'news','VEREINSLEBEN',['Mehr als','eine Anzeigetafel.'],['News, Termine und Informationen','für den ganzen Verein.'],'Vereinsinformationen · Demo'),
@@ -124,7 +124,7 @@ p=subprocess.Popen(cmd,stdin=subprocess.PIPE)
 try:
     for i in range(DUR*FPS):
         im=frame(i);p.stdin.write(im.tobytes())
-        if i in (0,150,325,475,625):im.save(OUT/f'spot-preview-{i:03}.jpg',quality=90)
+        if i in (75,225,400,550,700):im.save(OUT/f'spot-preview-{i:03}.jpg',quality=90)
 finally:
     p.stdin.close()
 if p.wait()!=0:raise RuntimeError('ffmpeg encoding failed')
