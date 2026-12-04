@@ -115,6 +115,9 @@ test('All overview and product links resolve, assets are deployable, ids are uni
     assert.ok(ids.includes(match[1]),'Broken #'+match[1]+' on '+file);
   assert.match(html,/href="\/assets\/professional-home\.css\?v=[a-zA-Z0-9._-]+"/,file);
   assert.match(html,/href="\/assets\/(?:home-overview|product-pages)\.css\?v=[a-zA-Z0-9._-]+"/,file);
+  const baseStyle=html.indexOf('/assets/professional-home.css?v=');
+  const pageStyle=html.search(/\/assets\/(?:home-overview|product-pages)\.css\?v=/);
+  assert.ok(baseStyle>=0&&pageStyle>baseStyle,file+' page styles must follow base styles');
  }
  const sitemap=load('public/sitemap.xml');
  for(const slug of ['score','clubdisplay','tournament','umpire','updates']){
