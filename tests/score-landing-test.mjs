@@ -113,8 +113,8 @@ test('All overview and product links resolve, assets are deployable, ids are uni
   assert.equal(new Set(ids).size,ids.length,'Duplicate ids on '+file);
   for(const match of html.matchAll(/href="#([^"]+)"/g))
     assert.ok(ids.includes(match[1]),'Broken #'+match[1]+' on '+file);
-  assert.match(html,/href="\/assets\/professional-home\.css\?v=1"/,file);
-  assert.match(html,/href="\/assets\/(?:home-overview|product-pages)\.css\?v=\d+"/,file);
+  assert.match(html,/href="\/assets\/professional-home\.css\?v=[a-zA-Z0-9._-]+"/,file);
+  assert.match(html,/href="\/assets\/(?:home-overview|product-pages)\.css\?v=[a-zA-Z0-9._-]+"/,file);
  }
  const sitemap=load('public/sitemap.xml');
  for(const slug of ['score','clubdisplay','tournament','umpire','updates']){
@@ -254,7 +254,7 @@ test('TENNILO homepage clearly links to BASIC/PLUS and the genuine original Club
   assert.match(card,/class="tn-club-tiers"/);
   assert.match(card,/clubdisplay\/#pakete/);
   assert.ok(card.includes('tennilo-clubdisplay-produktdatenblatt-basic-plus.pdf'));
-  assert.ok(html.includes('home-overview.css?v=6'));
+  assert.match(html,/home-overview\.css\?v=[a-zA-Z0-9._-]+/);
  }
 });
 
@@ -277,7 +277,7 @@ test('ClubDisplay data sheets are actual standalone PDFs, not a printout of the 
   for(const file of docs){
    assert.ok(html.includes('href="/'+file.slice('public/'.length)+'"'),lang+' missing PDF link '+file);
   }
-  assert.ok(html.includes('product-pages.css?v=3'));
+  assert.match(html,/product-pages\.css\?v=[a-zA-Z0-9._-]+/);
  }
 });
 

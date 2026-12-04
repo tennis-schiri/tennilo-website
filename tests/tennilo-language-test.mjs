@@ -90,7 +90,7 @@ test('MW design credit is included on both landing pages and all legal pages',()
   assert.ok(html.includes('src="/assets/mw-symbol-light.png"'),file);
   assert.ok(html.includes('src="/assets/mw-symbol-dark.png"'),file);
   assert.ok(!html.includes('tc-mw-credit-mark'),'Fake MW lettering must not remain');
-  assert.match(html,/footer-credit\.css\?v=1/,file);
+  assert.match(html,/footer-credit\.css\?v=[a-zA-Z0-9._-]+/,file);
   assert.ok(html.includes(lang==='de'?'Webdesign und Entwicklung':'Web design and development'),file);
  }
  assert.ok(manifest.has('public/assets/footer-credit.css'));
