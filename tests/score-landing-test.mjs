@@ -238,8 +238,8 @@ test('ClubDisplay BASIC/PLUS matrix is readable and retains agreed launch scope 
   assert.match(section,/class="cd-compare-section"/);
   assert.match(section,/class="cd-compare-table"/);
   assert.equal((section.match(/<tbody class="cd-compare-group">/g)||[]).length,7,lang+' group count');
-  assert.equal((section.match(/<tr><th scope="row">/g)||[]).length,26,lang+' feature count');
-  assert.equal((section.match(/class="cd-compare-excluded"/g)||[]).length,16,lang+' PLUS-only features');
+  assert.equal((section.match(/<tr><th scope="row">/g)||[]).length,29,lang+' feature count');
+  assert.equal((section.match(/class="cd-compare-excluded"/g)||[]).length,19,lang+' PLUS-only features');
   assert.ok(html.includes('href="/assets/clubdisplay-comparison.css?v=1"'));
   assert.ok(html.includes('href="#pakete"'));
   for(const name of ['BASIC','PLUS','eBuSy','nuLiga'])assert.ok(section.includes(name),lang+' '+name);
@@ -304,4 +304,4 @@ test('ClubDisplay datasheets on website are the reconciled 27 Nov 2026 documents
  }
 });
 
-test('Caretaker and maintenance book are assigned only to PLUS',()=>{for(const lang of ['de','en']){const html=source(lang,'clubdisplay');const group=html.split(lang==='de'?'Platzwart &amp; Anlagenpflege':'Court maintenance &amp; operation')[1]?.split('</tbody>')[0]||'';assert.equal((group.match(/class="cd-compare-excluded"/g)||[]).length,5);assert.equal((group.match(/cd-compare-plus-cell/g)||[]).length,5);assert.match(html,lang==='de'?/Digitales Platzwart-Buch/:/Digital maintenance book/);}});
+test('Caretaker and maintenance book are assigned only to PLUS',()=>{for(const lang of ['de','en']){const html=source(lang,'clubdisplay');const group=html.split(lang==='de'?'Platzwart &amp; Anlagenpflege':'Court maintenance &amp; operation')[1]?.split('</tbody>')[0]||'';assert.equal((group.match(/class="cd-compare-excluded"/g)||[]).length,8);assert.equal((group.match(/cd-compare-plus-cell/g)||[]).length,8);assert.match(html,lang==='de'?/Digitales Platzwart-Buch/:/Digital maintenance book/);assert.match(group,/Lost &amp; Found/);assert.match(group,lang==='de'?/QR-Fotoupload/:/QR photo upload/);}});
