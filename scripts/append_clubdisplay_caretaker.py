@@ -23,7 +23,7 @@ def page(out):
     text(36,H-157,'Platzwart & Anlagenpflege',24,True)
     text(36,H-180,'Nur in PLUS. BASIC bleibt die automatische Infotafel.',11,True,teal)
     sections=[
-      ('01  Geschützter Platzwart-Modus','Eigener Vollbildbereich mit PIN für Platzwart und Admin. Feste Navigation, manuelles Beenden und automatische Rückkehr in den Infomodus nach fünf Minuten.'),
+      ('01  Geschützter Platzwart-/Adminbereich','Eigener Vollbildbereich mit PIN für Platzwart und Admin. Feste Navigation, manuelles Beenden und automatische Rückkehr in den Infomodus nach fünf Minuten.'),
       ('02  Buchungen auf einen Blick','Laufende Buchungen und nächste bekannte Buchung je Außen- und Hallenplatz. Chronologische Gesamtübersicht ohne Scrollen. Buchungszeiten und zulässige Buchungsdaten gut sichtbar.'),
       ('03  Anwesenheit & Protokoll','Laufende Buchungen als nicht anwesend markieren oder korrigieren. Geschütztes Protokoll mit Platz, Zeit und Status; monatlicher E-Mail-Bericht an eine zuständige Vereinsfunktion. Keine automatische Sanktion.'),
       ('04  Platzsperren','Sperrung im regulären externen Buchungsterminal, zum Beispiel eBuSy. Anbieterfreigabe und entsprechende Berechtigung bleiben Voraussetzung.'),
@@ -52,7 +52,7 @@ with tempfile.TemporaryDirectory() as tmp:
         with fitz.open(src) as old,fitz.open(annex) as add:
             assert len(old)==expected,(name,len(old))
             check=add[0].get_text()
-            for word in ('Platzwart-Modus','Digitales Platzwart-Buch','Nur in PLUS','fünf Minuten','Platzsperren'):
+            for word in ('Platzwart-/Adminbereich','Digitales Platzwart-Buch','Nur in PLUS','fünf Minuten','Platzsperren'):
                 assert word in check,word
             assert len(add)==1
             old.insert_pdf(add)
