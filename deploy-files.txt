@@ -115,3 +115,4 @@ public/assets/clubdisplay-demo-news.jpg
 public/assets/clubdisplay-demo-courts.jpg
 public/assets/tennilo-founders-video.mp4
 public/assets/tennilo-founders-video-poster.jpg
+public/assets/score-watch-meilenstein-2026-12-08.webp
