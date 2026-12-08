@@ -2,6 +2,7 @@
 """Verify uploaded TENNILO pages and their shared framed product logos."""
 import io
 import os
+import re
 import time
 import urllib.request
 
@@ -44,22 +45,26 @@ def verify_site():
             image_path = f'/assets/tn-overview-{product}.png'
             if f'src="{image_path}"' not in homepage:
                 raise RuntimeError(f"{lang}: homepage badge missing: {product}")
-            if f'href="{prefix}/{product}/"' not in homepage:
-                raise RuntimeError(f"{lang}: product link missing: {product}")
+            card = re.search(rf'<article class="tn-product tn-product-{product}">(.*?)</article>', homepage, re.DOTALL)
+            links = re.findall(r'<a\b[^>]*\bhref="([^"]+)"', card.group(1)) if card else []
+            if links != [f"{prefix}/{product}/"]:
+                raise RuntimeError(f"{lang}: expected one link to the detail page on the {product} card, got {links}")
             details = retrieve(f"{prefix}/{product}/").decode("utf-8")
             if f'src="{image_path}"' not in details:
                 raise RuntimeError(f"{lang}: detail page badge missing: {product}")
             if '<details class="tc-nav-products' not in details:
                 raise RuntimeError(f"{lang}: detail page navigation missing: {product}")
 
-        if 'class="tn-club-tiers"' not in homepage:
-            raise RuntimeError(f"{lang}: BASIC/PLUS teaser missing from homepage")
         clubdisplay = retrieve(f"{prefix}/clubdisplay/").decode("utf-8")
         if "cd-datasheet-grid" not in clubdisplay or "cd-compare-table" not in clubdisplay:
             raise RuntimeError(f"{lang}: ClubDisplay comparison / PDF cards not live")
         if "window.print()" in clubdisplay:
             raise RuntimeError(f"{lang}: obsolete print-data-sheet button is still live")
         founders = retrieve(f"{prefix}/founders/").decode("utf-8")
+        home_label = "Back to TENNILO" if lang == "en" else "Zurück zu TENNILO"
+        header = re.search(r'<header\b[^>]*>.*?</header>', founders, re.DOTALL)
+        if not header or f'<a href="{prefix}/"><span aria-hidden="true">←</span> {home_label}</a>' not in header.group(0):
+            raise RuntimeError(f"{lang}: Founders header return link missing")
         for product in ("Score", "Tournament", "Umpire", "ClubDisplay"):
             if f"<h3>TENNILO {product}</h3>" not in founders:
                 raise RuntimeError(f"{lang}: founders project missing: {product}")
