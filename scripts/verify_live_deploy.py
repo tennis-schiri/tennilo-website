@@ -2,8 +2,10 @@
 """Verify uploaded TENNILO pages and their shared framed product logos."""
 import io
 import os
+import re
 import time
 import urllib.request
+from pathlib import Path
 
 from PIL import Image
 
@@ -52,13 +54,24 @@ def verify_site():
             if '<details class="tc-nav-products' not in details:
                 raise RuntimeError(f"{lang}: detail page navigation missing: {product}")
 
-        if 'class="tn-club-tiers"' not in homepage:
-            raise RuntimeError(f"{lang}: BASIC/PLUS teaser missing from homepage")
+        # The compact overview uses a single description instead of the old tier boxes.
+        club_card = re.search(r'<article class="tn-product tn-product-clubdisplay">([\s\S]*?)</article>', homepage)
+        if not club_card or not all(tier in club_card.group(1) for tier in ("BASIC", "PLUS")):
+            raise RuntimeError(f"{lang}: BASIC/PLUS description missing from ClubDisplay homepage card")
         clubdisplay = retrieve(f"{prefix}/clubdisplay/").decode("utf-8")
         if "cd-datasheet-grid" not in clubdisplay or "cd-compare-table" not in clubdisplay:
             raise RuntimeError(f"{lang}: ClubDisplay comparison / PDF cards not live")
         if "window.print()" in clubdisplay:
             raise RuntimeError(f"{lang}: obsolete print-data-sheet button is still live")
+        # Compare deployed news dates against this build rather than a fixed article count.
+        updates = retrieve(f"{prefix}/updates/").decode("utf-8")
+        expected_updates = (Path(__file__).resolve().parents[1] / "public" / prefix.strip("/") / "updates" / "index.html").read_text(encoding="utf-8")
+        date_pattern = r'<time datetime="([^"]+)">'
+        if re.findall(date_pattern, updates) != re.findall(date_pattern, expected_updates):
+            raise RuntimeError(f"{lang}: deployed news dates differ from this build")
+        if "score-watch-meilenstein-2026-12-08.webp" in expected_updates and "score-watch-meilenstein-2026-12-08.webp" not in updates:
+            raise RuntimeError(f"{lang}: Watch milestone photo missing from live news")
+
         founders = retrieve(f"{prefix}/founders/").decode("utf-8")
         for product in ("Score", "Tournament", "Umpire", "ClubDisplay"):
             if f"<h3>TENNILO {product}</h3>" not in founders:

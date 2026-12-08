@@ -94,8 +94,15 @@ test('Latest updates are moved to standalone bilingual pages, newest first',()=>
   const html=source(lang,'updates');
   const news=html.split('<div class="tc-news-list">')[1];
   assert.ok(news,'News list missing');
-  assert.deepEqual([...news.matchAll(/<time datetime="([^"]+)">/g)].map(m=>m[1]),
-    ['2026-11-25','2026-11-09','2026-11-09','2026-11-07']);
+  const dates=[...news.matchAll(/<time datetime="([^"]+)">/g)].map(m=>m[1]);
+  assert.ok(dates.length>=5,'Existing news entries must remain available');
+  assert.deepEqual(dates,[...dates].sort().reverse(),'News must be newest first');
+  assert.deepEqual(dates,[...source(lang==='de'?'en':'de','updates').matchAll(/<time datetime="([^"]+)">/g)].map(m=>m[1]),'DE/EN news dates must agree');
+  for(const date of ['2026-12-08','2026-11-25','2026-11-09','2026-11-07'])assert.ok(dates.includes(date),date+' news missing');
+  assert.ok(dates.filter(d=>d==='2026-11-09').length>=2,'Both November 9 entries must remain');
+  assert.match(news,/id="score-watch-meilenstein"/);
+  assert.ok(news.includes('score-watch-meilenstein-2026-12-08.webp'));
+  assert.ok(manifest.has('public/assets/score-watch-meilenstein-2026-12-08.webp'));
   assert.ok(news.includes('TENNILO ClubDisplay BASIC'));
   assert.ok(news.includes('href="'+(lang==='en'?'/en':'')+'/clubdisplay/"'));
  }
