@@ -148,14 +148,7 @@ test('Responsive navigation, progress-to-top and theme toggle remain functional'
 test('No unreleased Tournament/Umpire claims or prices are made on the homepage',()=>{
  for(const html of Object.values(home)){
   assert.ok(html.includes('In Konzeption')||html.includes('Concept stage'));
-  const priceSummary=html.match(/<p class="tn-club-pricing-summary">[^]*?<\/p>/g)||[];
-  assert.equal(priceSummary.length,1,'Only ClubDisplay gets a pricing teaser');
-  assert.match(priceSummary[0],/19 €|€19/);
-  assert.match(priceSummary[0],/699 €|€699/);
-  assert.match(priceSummary[0],/24 Monate|24 months/);
-  assert.match(priceSummary[0],/clubdisplay\/#preise/);
-  const rest=html.replace(priceSummary[0],'');
-  assert.doesNotMatch(rest,/19 €|€19\b|699 €|€699\b/,'Price teaser belongs only to ClubDisplay');
+  assert.doesNotMatch(html,/19 €|€19\b|699 €|€699\b/,'ClubDisplay pricing belongs on its product page');
   assert.ok(!html.includes('STARTNEXT checkout'));
  }
 });
@@ -247,17 +240,23 @@ test('ClubDisplay BASIC/PLUS matrix is readable and retains agreed launch scope 
 });
 
 
-test('TENNILO homepage clearly links to BASIC/PLUS and the genuine original ClubDisplay PDFs',()=>{
- const files=['public/index.html','public/en/index.html'];
- for(const file of files){
-  const html=load(file);
-  const marker=html.indexOf('class="tn-product tn-product-clubdisplay"');
-  assert.ok(marker>0);
-  const card=html.slice(marker,html.indexOf('</article>',marker));
-  assert.match(card,/class="tn-club-tiers"/);
-  assert.match(card,/clubdisplay\/#pakete/);
-  assert.ok(card.includes('tennilo-clubdisplay-produktdatenblatt-basic-plus.pdf'));
-  assert.match(html,/home-overview\.css\?v=[a-zA-Z0-9._-]+/);
+test('Core cards have one product-details link and ClubDisplay retains package resources on its page',()=>{
+ for(const lang of ['de','en']){
+  const html=home[lang];
+  const prefix=lang==='en'?'/en':'';
+  for(const slug of products){
+   const marker=html.indexOf('class="tn-product tn-product-'+slug+'"');
+   assert.ok(marker>0,slug);
+   const card=html.slice(marker,html.indexOf('</article>',marker));
+   const links=[...card.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/g)];
+   assert.deepEqual(links.map(link=>link[1]),[prefix+'/'+slug+'/'],slug);
+   assert.match(links[0][0],/aria-label="(?:Produktdetails|Product details): [^"]+"/);
+  }
+  const page=source(lang,'clubdisplay');
+  assert.match(page,/id="pakete"/);
+  assert.match(page,/id="preise"/);
+  assert.ok(page.includes('tennilo-clubdisplay-produktdatenblatt-basic-plus.pdf'));
+  assert.ok(page.includes('tennilo-clubdisplay-funktionsuebersicht.pdf'));
  }
 });
 
