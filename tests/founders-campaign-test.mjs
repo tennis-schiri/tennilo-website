@@ -103,3 +103,17 @@ test("Public Startnext project is linked from both homepages and Founders pages"
   const html=read(p);assert.ok(html.includes('href="https://www.startnext.com/tennilo-founders" target="_blank" rel="noopener noreferrer"'),p);
  }
 });
+
+test('Founders navigation provides a visible return link in the current language',()=>{
+ for(const [file,home,label] of [['public/founders/index.html','/','Zurück zu TENNILO'],['public/en/founders/index.html','/en/','Back to TENNILO']]){
+  const html=read(file);
+  const nav=html.match(/<header[^>]*>[^]*?<nav[^>]*>([^]*?)<\/nav>/)?.[1];
+  assert.ok(nav?.includes('<a href="'+home+'"><span aria-hidden="true">←</span> '+label+'</a>'));
+  for(const id of ['ziele','pakete','ablauf','anmelden']){
+   assert.ok(nav.includes('href="#'+id+'"'));
+   assert.ok(html.includes('id="'+id+'"'));
+  }
+  const labels=[...html.matchAll(/class="tf-eyebrow">\d{2} \/ ([^<]+)</g)].map(match=>match[1]);
+  assert.deepEqual(labels,home==='/'?['DAS PROJEKT','FINANZIERUNG','UNTERSTÜTZERPAKETE','FAHRPLAN','INTERESSE ANMELDEN','HÄUFIGE FRAGEN']:['THE PROJECT','FUNDING','FOUNDERS PACKAGES','ROAD TO LAUNCH','JOIN THE FOUNDERS','FAQ']);
+ }
+});
