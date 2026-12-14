@@ -5,7 +5,7 @@ import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const manifest=new Set(read('deploy-files.txt').trim().split(/\r?\n/));
-test('Founders campaigns are bilingual, locally hosted, deployable and waitlist-only',()=>{
+test('Founders campaigns are bilingual, locally hosted, deployable and payments external',()=>{
  for(const [p,home,lang,url] of [['public/founders/index.html','public/index.html','de','/founders/'],['public/en/founders/index.html','public/en/index.html','en','/en/founders/']]){
   const html=read(p);
   assert.ok(html.includes('<html lang="'+lang+'">'));
@@ -117,3 +117,5 @@ test('Founders navigation provides a visible return link in the current language
   assert.deepEqual(labels,home==='/'?['DAS PROJEKT','FINANZIERUNG','UNTERSTÜTZERPAKETE','FAHRPLAN','INTERESSE ANMELDEN','HÄUFIGE FRAGEN']:['THE PROJECT','FUNDING','FOUNDERS PACKAGES','ROAD TO LAUNCH','JOIN THE FOUNDERS','FAQ']);
  }
 });
+
+test('Funding is live and stale pre-launch notices are removed',()=>{for(const [p,live] of [['public/founders/index.html','FINANZIERUNG LÄUFT'],['public/en/founders/index.html','FUNDING LIVE']]){const html=read(p);assert.ok(html.includes(live));assert.doesNotMatch(html,/Öffentliche Startphase aktiv|Public pre-launch active|Noch kein Verkauf|Sales are not open/);assert.ok(html.includes('31. Januar 2027')||html.includes('31 January 2027'));}});
