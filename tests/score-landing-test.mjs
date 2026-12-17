@@ -41,7 +41,7 @@ test('Score detail preserves beta facts, interactive demo, authentic screenshots
   const html=source(lang,'score');
   assert.ok(html.includes('data-demo'));
   for(const value of ['data-add-point="0"','data-add-point="1"','data-demo-reset','id="funktionen"','id="einblicke"','id="meilensteine"','Apple Watch','Bad Saarow'])assert.ok(html.includes(value),value+' '+lang);
-  for(const name of ['score-demo-watch.png','score-demo-phone.png','score-demo-scoreboard.png']){
+  for(const name of ["score-app-watch-20261217.webp","score-app-phone-20261217.webp","score-app-board-20261217.webp","score-app-watch-setpoint-20261217.webp","score-app-doubles-20261217.webp"]){
     assert.ok(html.includes(name),name);
     assert.ok(manifest.has('public/assets/'+name));
   }
@@ -49,10 +49,10 @@ test('Score detail preserves beta facts, interactive demo, authentic screenshots
   assert.ok(html.includes(lang==='de'?'kostenlos':'free of charge'));
   assert.ok(html.includes('score-demo.js?v=2'));
  }
- for(const name of ['watch','phone','scoreboard']){
-  const img=fs.readFileSync(path.join(root,'public/assets','score-demo-'+name+'.png'));
-  assert.equal(img.subarray(1,4).toString(),'PNG');
-  assert.equal(img.readUInt8(25),6,'Screenshot must have alpha channel');
+ for(const name of ["score-app-watch-20261217.webp","score-app-phone-20261217.webp","score-app-board-20261217.webp","score-app-watch-setpoint-20261217.webp","score-app-doubles-20261217.webp"]){
+  const img=fs.readFileSync(path.join(root,'public/assets',name));
+  assert.equal(img.subarray(0,4).toString(),'RIFF');
+  assert.equal(img.subarray(8,12).toString(),'WEBP');
  }
 });
 
@@ -100,6 +100,7 @@ test('Latest updates are moved to standalone bilingual pages, newest first',()=>
   assert.deepEqual(dates,[...source(lang==='de'?'en':'de','updates').matchAll(/<time datetime="([^"]+)">/g)].map(m=>m[1]),'DE/EN news dates must agree');
   for(const date of ['2026-12-08','2026-11-25','2026-11-09','2026-11-07'])assert.ok(dates.includes(date),date+' news missing');
   assert.ok(dates.filter(d=>d==='2026-11-09').length>=2,'Both November 9 entries must remain');
+  assert.match(news,/id="score-app-store-meilenstein"/);
   assert.match(news,/id="score-watch-meilenstein"/);
   assert.ok(news.includes('score-watch-meilenstein-2026-12-08.webp'));
   assert.ok(manifest.has('public/assets/score-watch-meilenstein-2026-12-08.webp'));

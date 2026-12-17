@@ -118,3 +118,8 @@ public/assets/tennilo-founders-video-poster.jpg
 public/assets/score-watch-meilenstein-2026-12-08.webp
 public/score/support/index.html
 public/en/score/support/index.html
+public/assets/score-app-watch-20261217.webp
+public/assets/score-app-phone-20261217.webp
+public/assets/score-app-board-20261217.webp
+public/assets/score-app-watch-setpoint-20261217.webp
+public/assets/score-app-doubles-20261217.webp
