@@ -54,6 +54,16 @@ def verify_site():
             if '<details class="tc-nav-products' not in details:
                 raise RuntimeError(f"{lang}: detail page navigation missing: {product}")
 
+        support_path = f"{prefix}/score/support/"
+        support = retrieve(support_path).decode("utf-8")
+        privacy_path = "/en/privacy.html" if lang == "en" else "/datenschutz.html"
+        privacy = retrieve(privacy_path).decode("utf-8")
+        score = retrieve(f"{prefix}/score/").decode("utf-8")
+        if f'href="{support_path}"' not in score or 'mailto:michael@wiedeck.de' not in support or 'id="faq"' not in support:
+            raise RuntimeError(f"{lang}: Score support page or link missing")
+        if 'id="tennilo-score"' not in privacy or f'{privacy_path}#tennilo-score' not in support:
+            raise RuntimeError(f"{lang}: Score app privacy information missing")
+
         # The compact overview uses a single description instead of the old tier boxes.
         club_card = re.search(r'<article class="tn-product tn-product-clubdisplay">([\s\S]*?)</article>', homepage)
         if not club_card or not all(tier in club_card.group(1) for tier in ("BASIC", "PLUS")):

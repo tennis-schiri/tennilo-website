@@ -122,3 +122,27 @@ test('Professional product links stay within their correct language',()=>{
  assert.ok(german.includes('href="/updates/"'));
  assert.ok(english.includes('href="/en/updates/"'));
 });
+
+test('Score support is localized, linked, and covered by app privacy information',()=>{
+ const sitemap=read('public/sitemap.xml');
+ for(const lang of ['de','en']){
+  const prefix=lang==='en'?'/en':'';
+  const base='public'+prefix;
+  const url=prefix+'/score/support/';
+  const file=base+'/score/support/index.html';
+  const privacyPath=lang==='en'?'/en/privacy.html':'/datenschutz.html';
+  const support=read(file);
+  const privacy=read('public'+privacyPath);
+  assert.ok(manifest.has(file),file);
+  assert.ok(support.includes('<html lang="'+lang+'">'));
+  assert.ok(support.includes('rel="canonical" href="https://tennilo.de'+url+'"'));
+  assert.ok(support.includes('href="/score/support/"')&&support.includes('href="/en/score/support/"'));
+  assert.ok(support.includes('mailto:michael@wiedeck.de'));
+  assert.ok(support.includes('tel:+491723064328')&&support.includes('id="faq"'));
+  assert.ok(support.includes('href="'+privacyPath+'#tennilo-score"'));
+  assert.ok(privacy.includes('id="tennilo-score"')&&privacy.includes('WatchConnectivity')&&privacy.includes('href="'+url+'"'));
+  assert.ok(read(base+'/score/index.html').includes('href="'+url+'"'));
+  assert.ok(read(base+'/index.html').includes('href="'+url+'"'));
+  assert.ok(sitemap.includes('<loc>https://tennilo.de'+url+'</loc>'));
+ }
+});
