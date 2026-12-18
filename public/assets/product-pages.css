@@ -110,8 +110,8 @@ html[data-theme="dark"] .tn-detail-page .tn-club-sheet .button.outline{backgroun
 .tn-detail-page .cd-datasheet-card h3{margin:8px 0 10px;font-size:20px;line-height:1.2;color:var(--tn-navy)}
 .tn-detail-page .cd-datasheet-card p{color:var(--tn-muted);font-size:14px;line-height:1.65;margin:0 0 17px}
 .tn-detail-page .cd-datasheet-meta{font-size:11px;font-weight:800;color:var(--tn-accent);letter-spacing:.055em}
-.tn-detail-page .cd-datasheet-download{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;border-radius:7px;background:var(--tn-navy);color:#fff!important;text-decoration:none;font-size:13px;font-weight:700;margin-top:auto}
-.tn-detail-page .cd-datasheet-download:hover{background:var(--tn-accent)}
+.tn-detail-page .cd-datasheet-download{display:flex;justify-content:space-between;padding-inline:15px;margin-top:auto}
+.tn-detail-page .cd-datasheet-download:focus-visible{outline:2px solid var(--tn-accent);outline-offset:3px}
 .tn-detail-page .cd-datasheet-note{font-size:12px;line-height:1.6;color:var(--tn-muted);margin:0 0 20px}
 @media(max-width:680px){.tn-detail-page .cd-datasheet-grid{grid-template-columns:1fr}.tn-detail-page .cd-datasheet-card{padding:20px}}
 @media print{.tn-detail-page .cd-datasheet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
