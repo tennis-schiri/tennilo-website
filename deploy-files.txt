@@ -1,4 +1,5 @@
 public/assets/TENNILO-Score-Kurzanleitung-A4.pdf
+public/assets/TENNILO-Score-Quick-Start-Guide-A4.pdf
 public/assets/tennilo-clubdisplay-produktdatenblatt-basic-plus.pdf
 public/assets/tennilo-clubdisplay-funktionsuebersicht.pdf
 public/assets/tn-overview-score.png
