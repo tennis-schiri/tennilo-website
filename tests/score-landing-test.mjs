@@ -305,7 +305,10 @@ test('ClubDisplay datasheets on website are the reconciled 27 Nov 2026 documents
  for(const lang of ['de','en']){
   const html=source(lang,'clubdisplay');
   assert.ok(html.includes('v0.5.7'),lang+' version label missing');
-  assert.ok(html.includes('6 pages')||html.includes('6 Seiten'),lang+' six-page sheet missing');
+  assert.match(html,lang==='de'?/PDF · 8 Seiten ·/:/PDF · 8 pages ·/,lang+' final product sheet page count missing');
+  assert.match(html,lang==='de'?/PDF · 4 Seiten ·/:/PDF · 4 pages ·/,lang+' final feature overview page count missing');
+  const buttons=html.match(/<a class="tn-button tn-button-primary cd-datasheet-download"[^>]*type="application\/pdf" download>/g)||[];
+  assert.equal(buttons.length,2,lang+' PDF downloads must share the theme-aware primary button style');
   assert.ok(!html.includes('PDF · 3 Seiten · 26.11.2026'),lang+' outdated sheet label');
   assert.ok(!html.includes('PDF · 3 pages · DE · 26 Nov 2026'),lang+' outdated English sheet label');
  }
