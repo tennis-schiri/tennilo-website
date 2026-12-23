@@ -95,6 +95,15 @@ def verify_site():
         if not content.startswith(b"%PDF-") or len(content) < min_bytes:
             raise RuntimeError(f"{document}: current published PDF is missing or outdated")
 
+    # Verify both Score downloads are byte-identical to this release.
+    for document in (
+        "TENNILO-Score-Kurzanleitung-A4.pdf",
+        "TENNILO-Score-Quick-Start-Guide-A4.pdf",
+    ):
+        expected = (Path(__file__).resolve().parents[1] / "public" / "assets" / document).read_bytes()
+        if retrieve(f"/assets/{document}") != expected:
+            raise RuntimeError(f"{document}: published Score guide differs from this build")
+
     for product in PRODUCTS:
         badge = Image.open(io.BytesIO(retrieve(f"/assets/tn-overview-{product}.png")))
         if badge.mode != "RGBA" or badge.size != (1361, 390):
